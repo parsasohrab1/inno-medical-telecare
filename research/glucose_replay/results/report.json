@@ -1,0 +1,50 @@
+{
+  "source": "UCI Diabetes (AAAI AIM 1994), historical electronic and paper logs",
+  "source_sha256": "dd5c95c4f125222d894a9478ee8d63983bc32581d53d79d02f1057ab1bcd39a9",
+  "source_records": {
+    "glucose_records": 13531,
+    "invalid_excluded": 14,
+    "same_timestamp_collapsed": 1
+  },
+  "patients": 70,
+  "train": {
+    "patients": 42,
+    "windows": 7739
+  },
+  "validation": {
+    "patients": 14,
+    "windows": 2729
+  },
+  "test": {
+    "patients": 14,
+    "windows": 2838
+  },
+  "target": "next recorded glucose value in mg/dL; NOT fixed horizon or evidence of clinical deterioration",
+  "protocol": "Distinct patients across sets. Sort recorded/logical time within patient; median-collapse same timestamp; remove missing/nonpositive measurements, no future information in features. Validation selects algorithm using MAE. No patient IDs or raw rows in artifacts.",
+  "validation_results": {
+    "ridge": {
+      "mae_mg_dl": 55.452332990884635,
+      "rmse_mg_dl": 70.01474414201354
+    },
+    "hgb": {
+      "mae_mg_dl": 53.25901001860257,
+      "rmse_mg_dl": 68.8202689864186
+    }
+  },
+  "selected": "hgb",
+  "test_metrics": {
+    "selected": {
+      "mae_mg_dl": 57.55530159790097,
+      "rmse_mg_dl": 73.60953394486494
+    },
+    "persistence": {
+      "mae_mg_dl": 69.8185341789993,
+      "rmse_mg_dl": 96.25018967975964
+    },
+    "mean_last3": {
+      "mae_mg_dl": 60.02255109231854,
+      "rmse_mg_dl": 80.56552909835261
+    }
+  },
+  "limitations": "Historical 1994 dataset includes fictitious scheduled paper timestamps. No CGM, no reliable exact forecast time, no treatment/deterioration label, no clinical deployment, no claim of benefit; TRL4 ceiling."
+}

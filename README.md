@@ -50,3 +50,8 @@ python -m unittest discover -s tests -v
 نتیجه‌ی کامل: [docs/VALIDATION.md](docs/VALIDATION.md) · کارت داده: [docs/DATA_CARD.md](docs/DATA_CARD.md)
 
 > ⚠️ همه‌ی اعداد روی داده‌ی مصنوعی‌اند و ادعای عملکرد بالینی یا میدانی نیستند.
+
+
+## Real-data remediation evidence (2026-12-28)
+
+[Reproducible research benchmark, methods, results and model artifacts](research/glucose_replay/README.md). Actual measured data downloaded with checksum validation; clinical workflow/TRL5 not established; source patient rows remain local. The original implementation is retained.
